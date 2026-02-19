@@ -1,3 +1,8 @@
+## Architecture
+- Frontend: Vercel (`frontend/`)
+- Backend: Render (`backend/`)
+- Database: Neon Postgres
+
 Frontend
 
 Angular
