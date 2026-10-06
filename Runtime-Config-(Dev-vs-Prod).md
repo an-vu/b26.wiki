@@ -1,77 +1,61 @@
-## 
+# Runtime configuration
 
-### Backend Runtime Profiles
+## Which file actually supplies settings?
 
-- Default profile: `dev` (H2 file DB at `${user.home}/.b26/b26-dev`, persists across restarts)
-- Docker Compose profile: `prod` (H2 file DB at `/data`, persists via Docker volume)
-- PostgreSQL profile: `postgres` (external Postgres via `SPRING_DATASOURCE_*`)
+| How the backend runs | Where settings come from |
+|---|---|
+| `npm run dev` / `npm run dev:backend` | The shell script sources `backend/.env.dev` before starting Maven. |
+| `./mvnw spring-boot:run` directly | Your process environment; `.env.dev` is not loaded automatically. |
+| Application Docker Compose | `backend/.env.dev` via `env_file`, plus explicit Compose overrides. |
+| Hosted backend | Environment variables configured in the hosting service. |
 
-### Flyway Migrations
+`backend/.env.example` is a template, not the active environment file. Keep real credentials out of Git.
 
-- Flyway is enabled for app profiles by default.
-- Initial schema migration: `backend/src/main/resources/db/migration/V1__init_schema.sql`
-- Existing local DBs are handled with `spring.flyway.baseline-on-migrate=true`
-- Test profile keeps Flyway disabled to avoid test lifecycle conflicts.
+## Profiles and authentication are separate
 
-### Run Backend with PostgreSQL
+- Default profile: **`postgres`**.
+- `postgres` and `dev`: external PostgreSQL connection, Hibernate `validate`.
+- `prod`: external PostgreSQL connection, Hibernate defaults to `validate`; an override exists through `SPRING_JPA_HIBERNATE_DDL_AUTO`.
+- `test`: in-memory H2, schema `create-drop`, Flyway disabled. Real PostgreSQL tests run separately.
+- **`APP_AUTH_REQUIRE_PASSWORD=false`** controls local password bypass. Choosing the `dev` profile alone does not enable it.
 
-Set env vars and run with `postgres` profile:
+The application Compose file explicitly overrides `SPRING_PROFILES_ACTIVE` to `prod` unless its interpolation environment supplies another value. It also supplies `APP_CORS_ALLOWED_ORIGINS`, defaulting to `http://localhost:4200`. Values set only in the service's `.env.dev` cannot override these explicit Compose entries.
 
-```bash
-cd backend
-SPRING_PROFILES_ACTIVE=postgres \
-SPRING_DATASOURCE_URL='jdbc:postgresql://<host>:5432/<db>' \
-SPRING_DATASOURCE_USERNAME='<user>' \
-SPRING_DATASOURCE_PASSWORD='<password>' \
-mvn spring-boot:run
-```
+## Important settings
 
-Notes:
-- PostgreSQL driver defaults to `org.postgresql.Driver`.
-- In `postgres` profile, Hibernate is set to `validate` (schema must come from Flyway).
+| Setting | Meaning / default |
+|---|---|
+| `SPRING_DATASOURCE_URL` | JDBC PostgreSQL URL; required |
+| `SPRING_DATASOURCE_USERNAME` | Database user; required |
+| `SPRING_DATASOURCE_PASSWORD` | Database password; required |
+| `SPRING_DATASOURCE_DRIVER_CLASS_NAME` | Defaults to `org.postgresql.Driver` |
+| `SPRING_PROFILES_ACTIVE` | Optional profile override; default is `postgres` outside Compose |
+| `APP_AUTH_REQUIRE_PASSWORD` | `true` by default; `false` skips password verification for existing users |
+| `APP_CORS_ALLOWED_ORIGINS` | Comma-separated allowed origins; defaults to localhost:4200 |
+| `APP_ADMIN_TOKEN` | Optional alternate credential for system-route writes |
+| `SPRING_JPA_HIBERNATE_DDL_AUTO` | Prod override; leave `validate` for migration-managed databases |
 
-### Backend Environment Variables
+Session lifetime defaults to 720 hours in `AuthService`; the Spring property is `app.auth.session-ttl-hours`.
 
-- `SPRING_PROFILES_ACTIVE` (example: `prod`)
-- `APP_CORS_ALLOWED_ORIGINS` (comma-separated origins)
-- `APP_ADMIN_TOKEN` (optional: protects `POST/PUT/PATCH/DELETE /api/board/**` via `X-Admin-Token`)
-- `SPRING_DATASOURCE_URL` / `SPRING_DATASOURCE_USERNAME` / `SPRING_DATASOURCE_PASSWORD`
-- `SPRING_DATASOURCE_DRIVER_CLASS_NAME` (optional, defaults to H2 driver)
-- `SPRING_JPA_HIBERNATE_DDL_AUTO` (optional, default in `prod` is `update`)
+## Database hostname by workflow
 
-You can switch from file-based H2 to PostgreSQL by setting `SPRING_DATASOURCE_*` values in deploy.
+| Backend location | Host in JDBC URL for the supplied database |
+|---|---|
+| Running on your computer | `localhost:5432` |
+| Running with the combined Compose files | `postgres:5432` |
+| Hosted | Provider-supplied hostname and any required TLS options |
 
-### Optional Admin Token Protection
+## Authentication and the admin token
 
-If backend sets `APP_ADMIN_TOKEN`, mutating board/widget APIs require:
+Board/widget writes require a bearer session belonging to the owner or an admin. Setting `APP_ADMIN_TOKEN` does not replace this requirement.
 
-- Header: `X-Admin-Token: <same token value>`
+For system route updates, an admin session or a matching `X-Admin-Token` is accepted. The frontend still has legacy admin-token lookup support, but a secret embedded in a frontend environment file is exposed in the browser bundle. For ordinary local use, sign in as the local admin as described in [Dev login](Dev-Login-and-Accounts).
 
-Frontend support:
+## API routing
 
-- `frontend/src/environments/environment*.ts` includes `adminToken` (empty by default), OR
-- set token in browser storage:
+- Frontend code uses relative `/api/...` paths.
+- Angular development proxy forwards to `http://localhost:8080`.
+- Docker Nginx forwards to `http://backend:8080`.
+- `frontend/vercel.json` forwards to the configured Render backend URL.
 
-```js
-localStorage.setItem('b26_admin_token', '<your-token>')
-```
-
-Clear token:
-
-```js
-localStorage.removeItem('b26_admin_token')
-```
-
-### Frontend API Base URL
-
-- Frontend uses relative API paths (`/api/...`) in both dev and production.
-- Dev server proxy (`frontend/proxy.conf.json`) forwards `/api` and `/actuator` to `http://localhost:8080`.
-- Production Nginx proxy forwards `/api` and `/actuator` to backend in Docker/deploy.
-
-### Smoke Checklist
-
-1. Open `http://localhost:4200/b/default` and confirm page renders.
-2. Open `http://localhost:8080/api/board/default` and confirm JSON response.
-3. Open `http://localhost:8080/actuator/health` and confirm health JSON response.
-4. Open `http://localhost:8080/api/board/default/widgets` and confirm widget JSON array.
-5. From UI, add/edit/delete one widget and refresh to confirm persistence.
+See [Docker](Docker), [Local development](Getting-Started-%28Local%29), and [Deployment](Deployment) for complete workflows.
