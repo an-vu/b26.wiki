@@ -1,52 +1,37 @@
 # Dev login and accounts
 
-**The switch you may remember as “dev mode” is `APP_AUTH_REQUIRE_PASSWORD=false`.** It tells the backend to accept an existing user's email without checking a password. It is separate from the Spring `dev` / `prod` / `postgres` profile.
+## Easiest local admin login
 
-## Sign in as the seeded local administrator
+1. Open Docker Desktop and run `./setup.sh` from the repo root.
+2. Open [sign-in](http://localhost:4200/signin).
+3. Enter `anvu@local` and any placeholder password.
+4. Open [the sample board](http://localhost:4200/anvu/default).
 
-Use this only with your own local development app and database.
+The setup script already enables local password bypass. No env-file edit is needed. A fresh database seeds the admin with no password hash; there is no default password to remember.
 
-1. In `backend/.env.dev`, set:
+## Host-development login
 
-   ```dotenv
-   APP_AUTH_REQUIRE_PASSWORD=false
-   ```
+For `npm run dev`, set `APP_AUTH_REQUIRE_PASSWORD=false` in `backend/.env.dev`, then restart the backend. The `dev` profile alone does not enable bypass. With the older manual Compose workflow, recreate the backend after changing its env file.
 
-2. Apply the setting:
-   - Host development: stop and rerun `npm run dev` or `npm run dev:backend`.
-   - Docker:
+Bypass accepts an existing user's email; it does not create missing users. If the seeded account's email was changed, use its current email.
 
-     ```bash
-     docker compose -f docker-compose.yml -f docker-compose.db.yml up -d --force-recreate backend
-     ```
+## Normal accounts
 
-3. Open **http://localhost:4200/signin**.
-4. Enter **`anvu@local`** and any placeholder password. The form displays a password field, but the backend ignores it in this mode.
-5. Open **http://localhost:4200/b/default** to edit, or use the account menu to choose another board.
-
-A fresh database seeds the `anvu` administrator with email `anvu@local` and **no password hash**. There is no default admin password to remember. If you changed that account's email in an existing database, use its current email instead.
-
-The bypass does not create a missing user. “Invalid email or password” can mean the email is absent from the connected database, the flag was not applied, or you are contacting a different backend.
-
-## Use normal authentication
-
-Set `APP_AUTH_REQUIRE_PASSWORD=true` and restart/recreate the backend. Go to Sign In → “Don't Have an Account?” to create a normal user.
-
-Signup creates the account, a starter board, its main-board preference, and a session in one transaction. It opens `/b/<new-board-slug>` so the board can be edited. The public main-board URL is `/<username>`.
+Open Sign In → **Don't Have an Account?** Signup creates an account, session, starter board, and main-board preference together. It opens `/<username>/<board-slug>`; `/<username>` remains the public main-board shortcut.
 
 | Account | Access |
-|---|---|
+| --- | --- |
 | Signed out | Public boards and public read endpoints |
-| Signed-in user | Create boards, edit/delete owned boards, change own profile/preferences |
-| Administrator | Edit any board and change system route mappings |
+| Signed-in user | Create boards, edit/delete owned boards, edit own profile/preferences |
+| Administrator | Edit any board and change system-route mappings; deletion safeguards still apply |
 
-A new signup has the `USER` role, not `ADMIN`. The account-menu Sign Out action works. Password reset/change and account deletion are not implemented yet; see [Feature status](Features).
+New accounts have the `USER` role. Sign Out works in the account menu and settings. Password reset/change and account deletion remain unfinished.
 
 ## Common confusion
 
-- **No Edit button?** Open `/b/<slug>`, not `/settings` or `/<username>`. You also need ownership or admin access.
-- **Have an admin token?** `APP_ADMIN_TOKEN` is an alternative credential for system route writes. It does not sign you in or replace owner/admin session checks on board edits.
-- **Remember Me?** The checkbox currently does not change session behavior; the bearer token is stored in browser local storage.
-- **Testing from a phone?** Prefer a normal test account. Password bypass would allow reachable clients to sign in as an existing user by email.
+- **No Edit button?** Open `/<username>/<slug>` (or legacy `/b/<slug>`) as owner/admin. System routes and `/<username>` are read-only board views.
+- **Admin token?** It authorizes system-route writes; it does not sign you in or replace a board-editing session.
+- **Remember Me?** The checkbox does not yet alter session behavior. The token is stored in local storage.
+- **Phone/LAN or hosted app?** Use normal accounts with `APP_AUTH_REQUIRE_PASSWORD=true`. The setup-script preview is loopback-only.
 
-Keep password checking enabled for deployed or shared environments. [Page URLs](Pages-and-Editing) · [Configuration](Runtime-Config-%28Dev-vs-Prod%29) · [Troubleshooting](Troubleshooting)
+[Page URLs](Pages-and-Editing) · [Configuration](Runtime-Config-%28Dev-vs-Prod%29) · [Troubleshooting](Troubleshooting)

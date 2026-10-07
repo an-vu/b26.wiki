@@ -1,6 +1,6 @@
 # Find pages and edit boards
 
-Most screens use the same board renderer. Some routes display a board in read-only mode; `/b/<slug>` exposes editing controls to the owner or an administrator.
+Most screens use the same board renderer. Some routes display a board in read-only mode; `/<username>/<slug>` exposes editing controls to the owner or an administrator.
 
 ## Default page map
 
@@ -8,22 +8,31 @@ Append these paths to `http://localhost:4200`:
 
 | Page | View route | Editable board route on a fresh database |
 |---|---|---|
-| Home | `/` | `/b/home` |
-| Default admin board | `/anvu` | `/b/default` |
-| Settings | `/settings` | `/b/settings` |
-| Insights | `/insights` | `/b/insights` |
-| Sign-in / signup toggle | `/signin` | `/b/signin-board` |
-| Any user's main board | `/<username>` | `/b/<that-board-slug>` |
+| Home | `/` | `/anvu/home` |
+| Default admin board | `/anvu` | `/anvu/default` |
+| Settings | `/settings` | `/anvu/settings` |
+| Insights | `/insights` | `/anvu/insights` |
+| Sign-in / signup toggle | `/signin` | `/anvu/signin-board` |
+| Any user's main board | `/<username>` | `/<username>/<that-board-slug>` |
 
 There is no dedicated `/signup` route. Switch to signup inside the sign-in widget.
 
 Admins can remap the four system routes in settings, and board slugs can change. The table shows initial defaults. `GET /api/system/routes` returns the current system mappings; `GET /api/users/<username>/main-board` resolves a user's current main board.
 
-`/u/<slug>` redirects to `/b/<slug>` for compatibility. In URLs and API method names, a parameter sometimes called `boardId` is actually the **slug**; see [API reference](API-Reference).
+`/b/<slug>` remains valid; `/u/<slug>` redirects there for compatibility. New links use `/<username>/<slug>`. In URLs and API method names, a parameter sometimes called `boardId` is actually the **slug**; see [API reference](API-Reference).
+
+## URL rules
+
+- The username must own the requested board; a missing or mismatched owner returns not found.
+- Slugs remain globally unique, including across different owners.
+- Changing a username updates generated links. Old username URLs stop resolving; legacy links still work if the slug is unchanged.
+- Changing a slug updates both URL forms. Old slugs are not kept as aliases.
+- Main-board preferences use stable IDs and survive a slug change.
+- Reserved usernames: `b`, `u`, `api`, `actuator`, `insights`, `settings`, `signin`, `signup`, `assets`.
 
 ## Everyday board editing
 
-1. Sign in and open an owned board at `/b/<slug>`.
+1. Sign in and open an owned board at `/<username>/<slug>`.
 2. Choose Edit. The app loads a fresh board/widget snapshot.
 3. Edit the displayed title/description, add or remove widgets, choose tile sizes, and use Up/Down to reorder.
 4. Choose Done to save board details and widgets together. Choose Cancel to discard local widget edits.
@@ -37,6 +46,12 @@ If another tab changed the board, saving returns a conflict and keeps your local
 
 Use the account menu's **Set Main Board**, or the main-board selector in settings, to choose the board shown at `/<username>`.
 
-A board selected as a user's main board cannot be deleted; choose another main board first. System route references can also prevent deletion through database foreign keys; remap the system route before removing its board.
+Delete from an account row or the board menu, then confirm. Owner/admin access is required.
+
+- The owner's only board cannot be deleted.
+- Choose another main board before deleting the current main board.
+- Remap a system route before deleting its board. Admins follow these safeguards too.
+- Failure shows an error and keeps drafts.
+- Deleting the current board opens the main board (home fallback); deleting another board keeps the current page.
 
 The appearance controls are still incomplete. Saving board identity does not persist theme, background, pattern, or radius. See [Feature status](Features) for what currently works.

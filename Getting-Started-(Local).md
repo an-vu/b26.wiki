@@ -29,7 +29,9 @@ docker compose -f docker-compose.db.yml up -d --wait postgres
 Create the backend settings without overwriting an existing file:
 
 ```bash
-cp -n backend/.env.example backend/.env.dev
+if [ ! -f backend/.env.dev ]; then
+  cp backend/.env.example backend/.env.dev
+fi
 ```
 
 Check the connection settings:

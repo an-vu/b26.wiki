@@ -35,6 +35,8 @@ b26/
 │   └── Dockerfile
 ├── scripts/                      PostgreSQL backup/restore helpers
 ├── .github/workflows/ci.yml       Tests, PostgreSQL service, frontend build
+├── setup.sh                      One-command local Docker preview
+├── docker-compose.local.yml      Self-contained preview, loopback-only frontend
 ├── docker-compose.yml            Backend and frontend containers
 ├── docker-compose.db.yml         Optional local PostgreSQL container
 ├── package.json                  Workspace startup and database commands

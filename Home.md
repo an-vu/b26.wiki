@@ -1,6 +1,6 @@
 # Start here
 
-BlueBerry 2026 (B26) is a board builder: users create pages, arrange widgets, and share a main board at `/<username>`.
+BlueBerry 26 (B26) is a board builder: users create pages, arrange widgets, and share a main board at `/<username>`.
 
 **Returning after a while? Start with one of these:**
 
@@ -14,11 +14,12 @@ BlueBerry 2026 (B26) is a board builder: users create pages, arrange widgets, an
 
 ## The essentials
 
-- The website is at **http://localhost:4200**. Port **8080** is the API, not the website.
+- Open Docker Desktop and run `./setup.sh`. The website is at **http://localhost:4200**; API/database ports stay internal in this workflow.
 - Application data lives in **PostgreSQL**. H2 is used by the fast backend tests.
 - The local password-bypass switch is `APP_AUTH_REQUIRE_PASSWORD=false`; it requires a backend restart/recreation. See the dev-login page before using it.
-- `/settings`, `/insights`, `/signin`, `/`, and `/<username>` are read-only board views. Open `/b/<board-slug>` to edit as an owner or admin.
-- The current Docker setup uses **two Compose files** for a complete local stack. Follow the Docker page rather than assuming plain `docker compose up` starts a database.
+- `/settings`, `/insights`, `/signin`, `/`, and `/<username>` are read-only board views. Open `/<username>/<board-slug>` to edit as an owner or admin. Legacy `/b/<slug>` links still work.
+- No env-file copy is needed for `./setup.sh`. The separate host-development workflow still uses `backend/.env.dev`.
+- **Next release target: 1.5.0.** URL work is implemented and tested locally; hosted verification is pending. See [Release roadmap](Release-Roadmap).
 
 ## Understand or maintain the project
 
@@ -26,4 +27,4 @@ BlueBerry 2026 (B26) is a board builder: users create pages, arrange widgets, an
 
 [Configuration](Runtime-Config-%28Dev-vs-Prod%29) · [API reference](API-Reference) · [Database and backups](Dev-Data-Safety) · [Testing](Testing) · [Deployment](Deployment) · [Phone / LAN access](How-to-Access-From-Another-Device-%28Same-Network%29)
 
-This wiki was reconciled with published commit [`614e8e2`](https://github.com/an-vu/b26/commit/614e8e245021daf54c9157b6360e75a4569fce0a) on October 6, 2026. Older H2 setup instructions and “no auth” descriptions have been replaced. Unfinished UI controls are called out on the feature-status page.
+This wiki was reconciled with published commit [`b8deab3`](https://github.com/an-vu/b26/commit/b8deab31f1a57628f7e0e570587f83e948ff4360) on October 6, 2026. Older H2 setup instructions and “no auth” descriptions have been replaced. Unfinished UI controls are called out on the feature-status page.

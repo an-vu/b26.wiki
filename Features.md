@@ -4,10 +4,11 @@ Use this page to distinguish an application problem from an unfinished feature. 
 
 ## Implemented
 
-- Public board pages and per-user main-board URLs.
+- Owner-checked `/{username}/{boardSlug}` pages, legacy board links, and per-user main-board shortcuts.
 - Signup, password sign-in, sign-out, and bearer sessions.
 - Signup creates and selects an owned starter board.
-- Board creation/deletion, ownership checks, and admin editing.
+- Board creation/deletion, owner/admin checks, confirmation, and predictable post-delete navigation.
+- Deletion safeguards for the last board, main board, system routes, and concurrent deletes.
 - Set Main Board from account menu or settings.
 - Link, embed, and places-list widgets; tile sizes and manual ordering.
 - User-settings, admin-settings, sign-in, and signup widgets.
@@ -29,16 +30,15 @@ Use this page to distinguish an application problem from an unfinished feature. 
 | Link-click analytics | Backend tracks legacy card IDs; current link widgets do not send those events. |
 | Remember Me | Checkbox does not alter session storage/lifetime. |
 | Password field in settings | No password-change behavior. |
-| Sign Out / Delete Account inside settings widget | Placeholder buttons. Use the account-menu Sign Out action. |
+| Delete Account inside settings widget | Placeholder. Sign Out works in both settings and the account menu. |
 | Widget enabled flag | Stored, but the current display path does not filter disabled widgets. |
 | Private/unlisted boards | No visibility model; board read/list endpoints are public. |
 | Mobile layout | Large tile spans and compact navigation still need refinement. |
 
-## Suggested next work
+## Next milestones
 
-1. Complete appearance controls and persist their settings.
-2. Connect analytics to the widget model and build the insights UI.
-3. Finish or remove remaining placeholder account/search controls.
-4. Improve mobile editing and accessibility.
+- **1.3.0:** username search through the existing Search dot.
+- **1.4.0:** persist board appearance settings.
+- **1.5.0:** finish controls and release checks.
 
-These are next steps, not features already shipped. [Page guide](Pages-and-Editing) · [Architecture](Architecture-Overview)
+Keep unfinished controls visible and tracked. Permissions, widget expansion, and insights follow later in the [release roadmap](Release-Roadmap). These are planned features, not shipped functionality.

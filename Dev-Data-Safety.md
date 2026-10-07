@@ -4,7 +4,9 @@
 
 ## Where local data lives
 
-The optional PostgreSQL Compose service uses the named volume `b26-local-postgres` (with a Compose project prefix in Docker). Normal container restarts and `docker compose down` preserve it. `down -v` deletes it.
+`./setup.sh` uses `b26-local_local-postgres`. The separate `docker-compose.db.yml` workflow uses `b26-local-postgres` with its own Compose project prefix. These are different databases.
+
+`./setup.sh stop` retains the preview data. Removing volumes deletes data.
 
 A hosted database stores data with its provider. Check the active datasource settings before running a backup or restore.
 
@@ -18,6 +20,8 @@ A hosted database stores data with its provider. Check the active datasource set
 
 Do not edit already-applied migrations or run Flyway repair merely to silence an error. Add a new migration for a new schema change and test both fresh installation and upgrades.
 
+The preview database does not publish a host port. Use the container backup commands below for that workflow.
+
 ## Backup using host tools
 
 Requires PostgreSQL client tools (`pg_dump`, `pg_restore`) compatible with the server, plus npm for these wrapper commands.
@@ -30,7 +34,7 @@ npm run db:backup
 
 This produces a custom-format `.dump` archive in `backups/`. The scripts read `backend/.env.dev`; explicit PostgreSQL `PG*` connection variables can select a different target.
 
-If `.env.dev` uses the Docker-only hostname `postgres`, override the connection for tools running on your computer:
+For the older manual Compose database with port 5432 published, override its Docker-only hostname when running host tools. This does not reach the setup-script preview database:
 
 ```bash
 PGDATABASE='postgresql://localhost:5432/b26' PGUSER=b26 PGPASSWORD=b26-local-only npm run db:backup
@@ -38,11 +42,11 @@ PGDATABASE='postgresql://localhost:5432/b26' PGUSER=b26 PGPASSWORD=b26-local-onl
 
 ## Backup without host PostgreSQL tools
 
-For the supplied local Docker database, run in the repo root:
+For the `./setup.sh` preview database, run in the repo root:
 
 ```bash
 mkdir -p backups
-docker compose -f docker-compose.yml -f docker-compose.db.yml exec -T postgres \
+docker compose -p b26-local -f docker-compose.local.yml exec -T postgres \
   pg_dump -U b26 -d b26 --format=custom --no-owner --no-privileges \
   > "backups/b26-$(date +%Y%m%d-%H%M%S).dump"
 ```
@@ -59,15 +63,15 @@ With host client tools:
 npm run db:restore -- backups/<file>.dump --confirm
 ```
 
-For the supplied Docker database without host tools:
+For the setup-script preview database without host tools:
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.db.yml stop backend frontend
-docker compose -f docker-compose.yml -f docker-compose.db.yml exec -T postgres \
+docker compose -p b26-local -f docker-compose.local.yml stop backend frontend
+docker compose -p b26-local -f docker-compose.local.yml exec -T postgres \
   pg_restore -U b26 -d b26 --clean --if-exists --no-owner --no-privileges --single-transaction \
   < backups/<file>.dump
 ```
 
-Replace `<file>` with the actual archive name. Once restore succeeds, start the app again using the [Docker guide](Docker). The host scripts also perform restore in a single transaction.
+Replace `<file>` with the actual archive name. Once restore succeeds, run `./setup.sh` to start the app again. The host scripts also perform restore in a single transaction.
 
 Old H2 `.tgz` backups are not PostgreSQL archives and cannot be restored by these commands. Treat any H2-to-PostgreSQL data transfer as a separate migration task.

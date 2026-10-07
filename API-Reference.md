@@ -1,14 +1,14 @@
 # API reference
 
-This page describes the implemented API, checked against commit [`614e8e2`](https://github.com/an-vu/b26/commit/614e8e245021daf54c9157b6360e75a4569fce0a). For setup, start with [Home](Home).
+This page describes the implemented API, checked against commit [`b8deab3`](https://github.com/an-vu/b26/commit/b8deab31f1a57628f7e0e570587f83e948ff4360). For setup, start with [Home](Home).
 
-Local backend base URL: `http://localhost:8080`. The frontend sends `/api` requests through its proxy. JSON requests use `Content-Type: application/json`; authenticated requests use `Authorization: Bearer <session-token>`.
+Host-development backend base URL: `http://localhost:8080`. With `./setup.sh`, use `http://localhost:4200/api/...`; the API port stays inside Docker. The frontend sends `/api` requests through its proxy. JSON requests use `Content-Type: application/json`; authenticated requests use `Authorization: Bearer <session-token>`.
 
 ## Identifiers: read this first
 
 | Identifier | Where it is used |
 |---|---|
-| Board URL slug, such as `default` | `/api/board/<slug>` and nested widget/editor routes; browser `/b/<slug>` |
+| Board URL slug, such as `default` | `/api/board/<slug>` and nested widget/editor routes; browser `/{username}/<slug>` (legacy `/b/<slug>`) |
 | Stable board database ID | Analytics `boardId`, user `mainBoardId`, and system route mappings |
 | Numeric widget ID | Individual widget updates/deletes |
 | Legacy card ID | Click tracking; separate from widget IDs |
@@ -39,6 +39,7 @@ Signup accepts `email`, `password`, and optional `displayName` / `username`. The
 | POST | `/api/board` | Session; create a board owned by the current user |
 | GET | `/api/board/mine` | Session; list own boards |
 | GET | `/api/board/{slug}` | Public; board metadata |
+| GET | `/api/board/by-owner/{username}/{slug}` | Public; resolve board only when the username owns it; otherwise 404 |
 | GET | `/api/board/{slug}/permissions` | Optional session; returns `canEdit` |
 | GET | `/api/board/{slug}/editor` | Public; board + widgets snapshot |
 | PUT | `/api/board/{slug}/editor` | Owner/admin; atomic editor save with required version |
@@ -46,9 +47,9 @@ Signup accepts `email`, `password`, and optional `displayName` / `username`. The
 | PATCH | `/api/board/{slug}/meta` | Owner/admin; display name and headline |
 | PATCH | `/api/board/{slug}/url` | Owner/admin; URL slug |
 | PUT | `/api/board/{slug}` | Owner/admin; legacy metadata + cards update |
-| DELETE | `/api/board/{slug}` | Owner/admin; delete, subject to references/main-board constraints |
+| DELETE | `/api/board/{slug}` | Owner/admin; delete; reject last, main, or system-route boards; success returns 204 |
 
-Board metadata includes `id`, `boardName`, `boardUrl`, `name`, `headline`, and `version`. `boardName` is the internal name; `name` is the displayed heading. `boardUrl` is the slug.
+Board metadata includes `id`, `boardName`, `boardUrl`, `name`, `headline`, `version`, and `ownerUsername`. `boardName` is the internal name; `name` is the displayed heading. `boardUrl` is the slug.
 
 ### Atomic editor saves
 
@@ -68,6 +69,8 @@ This example deliberately represents an **empty board**. `widgets` is the comple
 Use the version you actually loaded, not the example value. The response contains the saved board and widgets, including the new version. A stale version returns **409 Conflict**; reload and reconcile changes before retrying. Do not blindly retry with an updated version, which could overwrite someone else's edits. Validation failures roll back the entire save.
 
 `PATCH /identity` accepts `boardName`, `boardUrl`, and an optional `version`; include the loaded version for conflict detection. The legacy board PUT accepts metadata and `cards`; it is not a replacement for the widget editor save.
+
+Username and slug behavior, including reserved names and rename limitations, is described in [Page URLs](Pages-and-Editing).
 
 ## Widgets
 

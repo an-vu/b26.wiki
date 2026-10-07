@@ -6,7 +6,8 @@
 |---|---|
 | `npm run dev` / `npm run dev:backend` | The shell script sources `backend/.env.dev` before starting Maven. |
 | `./mvnw spring-boot:run` directly | Your process environment; `.env.dev` is not loaded automatically. |
-| Application Docker Compose | `backend/.env.dev` via `env_file`, plus explicit Compose overrides. |
+| `./setup.sh` | Explicit local values in `docker-compose.local.yml`; `.env.dev` is not loaded. |
+| Older manual `docker-compose.yml` workflow | `backend/.env.dev` via `env_file`, plus explicit Compose overrides. |
 | Hosted backend | Environment variables configured in the hosting service. |
 
 `backend/.env.example` is a template, not the active environment file. Keep real credentials out of Git.
@@ -19,7 +20,7 @@
 - `test`: in-memory H2, schema `create-drop`, Flyway disabled. Real PostgreSQL tests run separately.
 - **`APP_AUTH_REQUIRE_PASSWORD=false`** controls local password bypass. Choosing the `dev` profile alone does not enable it.
 
-The application Compose file explicitly overrides `SPRING_PROFILES_ACTIVE` to `prod` unless its interpolation environment supplies another value. It also supplies `APP_CORS_ALLOWED_ORIGINS`, defaulting to `http://localhost:4200`. Values set only in the service's `.env.dev` cannot override these explicit Compose entries.
+The older `docker-compose.yml` explicitly overrides `SPRING_PROFILES_ACTIVE` to `prod` unless its interpolation environment supplies another value. It also supplies `APP_CORS_ALLOWED_ORIGINS`, defaulting to `http://localhost:4200`. Values set only in the service's `.env.dev` cannot override these explicit Compose entries.
 
 ## Important settings
 
@@ -42,7 +43,7 @@ Session lifetime defaults to 720 hours in `AuthService`; the Spring property is 
 | Backend location | Host in JDBC URL for the supplied database |
 |---|---|
 | Running on your computer | `localhost:5432` |
-| Running with the combined Compose files | `postgres:5432` |
+| Running in either supplied Docker workflow | `postgres:5432` |
 | Hosted | Provider-supplied hostname and any required TLS options |
 
 ## Authentication and the admin token

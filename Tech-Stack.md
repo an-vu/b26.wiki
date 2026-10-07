@@ -10,7 +10,7 @@ Versions below describe the checked-in project, not recommendations to upgrade.
 | Persistence | Spring Data JPA / Hibernate, PostgreSQL | `backend/pom.xml`, application profiles |
 | Migrations | Flyway SQL | `backend/src/main/resources/db/migration/` |
 | Backend tests | Spring Boot Test / MockMvc, H2 for fast tests, PostgreSQL integration checks | `backend/src/test/` |
-| Local database container | PostgreSQL 16 | `docker-compose.db.yml` |
+| Local database container | PostgreSQL 16 | `docker-compose.local.yml`, `docker-compose.db.yml` |
 | Container frontend | Node build → Nginx runtime | `frontend/Dockerfile` |
 | Container backend | Maven/Java build → Java runtime | `backend/Dockerfile` |
 | CI | GitHub Actions | `.github/workflows/ci.yml` |

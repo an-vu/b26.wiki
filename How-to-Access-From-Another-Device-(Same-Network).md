@@ -1,6 +1,8 @@
 # Open the app from your phone or another computer
 
-1. Start the app using [Docker](Docker) or [local development](Getting-Started-%28Local%29).
+The `./setup.sh` preview is loopback-only and cannot be opened from another device. Use the host-development workflow for LAN testing.
+
+1. Start [local development](Getting-Started-%28Local%29) with password checking enabled.
 2. Connect both devices to the same trusted network.
 3. Find the development computer's LAN address. On macOS:
 
@@ -16,7 +18,7 @@ On the phone, `localhost` means the phone itself—not the computer running B26.
 
 ## Why this works
 
-The checked-in Angular start command binds to `0.0.0.0`. The Docker frontend publishes port 4200. The frontend proxies API calls to the backend, so use the frontend address on the other device rather than changing API URLs in the browser.
+The checked-in Angular start command binds to `0.0.0.0`. The setup-script Docker frontend instead binds only to `127.0.0.1:4200`. The frontend proxies API calls to the backend, so use the frontend address on the other device rather than changing API URLs in the browser.
 
 ## If the page does not load
 

@@ -31,6 +31,15 @@ APP_CORS_ALLOWED_ORIGINS=https://<your-frontend-domain>
 
 Use the TLS requirements supplied by the database provider. Keep Hibernate's default `validate` setting and let Flyway manage migrations. Do not deploy the local password bypass or the sample local database credentials.
 
+## 1.2.0 URL rollout
+
+- Deploy the backend before the frontend; new pages need the owner lookup endpoint.
+- No schema migration or new index is required. Existing global slug uniqueness stays in place.
+- Check existing usernames against the reserved list in [Page URLs](Pages-and-Editing); old profile edits could have bypassed it. Resolve conflicts with the account owner.
+- Confirm direct nested URLs and refreshes reach the Angular app through the existing SPA fallback.
+- Check canonical, legacy, main-board, signup, save, rename, and delete flows. Review API 404/5xx responses and browser errors.
+- Roll back frontend before backend if needed. No data rollback is required; shared canonical URLs require the new routing code.
+
 ## Release checklist
 
 1. Check CI, including PostgreSQL tests and the frontend production build.
