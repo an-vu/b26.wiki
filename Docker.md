@@ -17,12 +17,12 @@ The script may still print `/b/default`; that legacy link also works.
 ## Everyday commands
 
 ```bash
-./setup.sh         # Start or rebuild after code changes
+./setup.sh         # Start; rebuild backend/config changes
 ./setup.sh logs    # Recent startup/service logs
 ./setup.sh stop    # Stop containers; keep local data
 ```
 
-Docker builds do not live-reload. Use [local development](Getting-Started-%28Local%29) when editing code.
+The frontend runs Angular’s development server inside Docker. `frontend/src` and `frontend/public` are mounted and watched with polling, so edits live-reload. Container dependencies stay separate from host `node_modules`. Rerun `./setup.sh` after backend, dependency, or build-configuration changes. [Host development](Getting-Started-%28Local%29) is an alternative.
 
 ## What this setup uses
 

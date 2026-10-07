@@ -1,6 +1,6 @@
 # Release roadmap
 
-**Next release target: 1.5.0.** Intermediate rows track work; they are not separate release promises. Hosted verification is still pending.
+**Latest local release commit: 1.5.2 (`6d712dd`).** Newer local UI work remains uncommitted. About displays Version 26.1; hosted deployment/release status was not rechecked.
 
 | Version | Scope | Status |
 | --- | --- | --- |
@@ -10,9 +10,11 @@
 | 1.1.2 | Deployment and security checks | Before release |
 | 1.2.0 | User-centric board URLs | Implemented; tested locally |
 | 1.2.1 | Documentation and wiki cleanup I | Documentation updated |
-| 1.3.0 | Username search | Next; not implemented |
-| 1.4.0 | Board settings: core persistence | Planned |
-| 1.5.0 | Advanced controls and release checks | Release target |
+| 1.3.0 | Username search | Implemented; tested locally |
+| 1.4.0 | Board settings: core persistence | Implemented; tested locally |
+| 1.5.0 | Advanced controls and release checks | Committed as `7f4d5c1` |
+| 1.5.1 | Aero/Aqua themes, shared controls, Docker live reload | Committed as `e8c4105` |
+| 1.5.2 | Five themes and animated backgrounds | Committed as `6d712dd` |
 | 1.6.0 | Admin permissions enforcement | Later |
 | 1.7.0 | Widget library expansion I | Later |
 | 1.8.0 | Widget library expansion II | Later |
@@ -29,11 +31,10 @@ See [Pages and editing](Pages-and-Editing), [API reference](API-Reference), [ver
 
 ## 1.2.1 documentation notes
 
-README, wiki, and Obsidian tracking now reflect the URL implementation and one-command Docker preview. Existing wiki page names remain so bookmarks work. Search, appearance persistence, permissions, and insights are still tracked as unfinished; keep their controls visible.
+README, wiki, and Obsidian tracking now reflect the URL implementation and one-command Docker preview. Existing wiki page names remain so bookmarks work. Search and appearance persistence have since been implemented; permissions and full insights remain unfinished.
 
-## Before 1.5.0
+## Current work and rollout
 
-- Finish username search and board settings.
-- Pass tests, production build, and the complete account/edit/settings/delete flow.
-- Verify the hosted frontend, backend, and database together.
-- Finish deployment checks and release notes before publishing.
+The 1.5.0–1.5.2 code is committed locally. Before the next hosted rollout, verify current provider state, pending migrations, production settings, backups, and the authenticated user journey. See [Development reference](Development-Reference).
+
+Current local work: sidebar profile editing, settings autosave, board switching, Search/Account/About redesigns, Meteor and scroll refinements, shared panel materials, and hidden-tab animation suspension. Details: [Appearance and panels](Board-Appearance-and-Panels).

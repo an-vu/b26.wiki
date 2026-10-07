@@ -1,6 +1,6 @@
 # What works, and what is unfinished
 
-Use this page to distinguish an application problem from an unfinished feature. Status reflects the published code reviewed on October 6, 2026.
+Use this page to distinguish an application problem from an unfinished feature. Core status is supplemented by the October 7 local changes below; this does not establish a hosted release.
 
 ## Implemented
 
@@ -9,11 +9,11 @@ Use this page to distinguish an application problem from an unfinished feature. 
 - Signup creates and selects an owned starter board.
 - Board creation/deletion, owner/admin checks, confirmation, and predictable post-delete navigation.
 - Deletion safeguards for the last board, main board, system routes, and concurrent deletes.
-- Set Main Board from account menu or settings.
+- Set Main Board through the board switcher in Board Settings.
 - Link, embed, and places-list widgets; tile sizes and manual ordering.
 - User-settings, admin-settings, sign-in, and signup widgets.
 - Atomic board-details/widget saving, revision conflict detection, and unsaved-change warnings.
-- Explicit Save/Cancel for board name and URL.
+- Automatic saving for board name/URL and appearance; explicit sidebar Save/Cancel for profile and widgets.
 - Profile display name, username, and email editing.
 - Admin-configurable home, insights, settings, and sign-in board mappings.
 - View recording and backend analytics endpoints.
@@ -23,8 +23,8 @@ Use this page to distinguish an application problem from an unfinished feature. 
 
 | Visible feature | Current limitation |
 |---|---|
-| Search button | No search action yet. |
-| Theme, background, pattern, radius | Appearance persistence is not implemented; several controls are placeholders. Radius changes locally. |
+| Social counts / notifications | Likes, Followers, Following, and the notification area are placeholders. |
+| About Contact / Legal | Disabled placeholders; no destinations configured. |
 | Map widget | A list of place names, not an interactive map. |
 | Insights page | Board route and APIs exist, but no completed summary dashboard is wired to the UI. |
 | Link-click analytics | Backend tracks legacy card IDs; current link widgets do not send those events. |
@@ -35,10 +35,8 @@ Use this page to distinguish an application problem from an unfinished feature. 
 | Private/unlisted boards | No visibility model; board read/list endpoints are public. |
 | Mobile layout | Large tile spans and compact navigation still need refinement. |
 
-## Next milestones
+## Current local UI
 
-- **1.3.0:** username search through the existing Search dot.
-- **1.4.0:** persist board appearance settings.
-- **1.5.0:** finish controls and release checks.
+Username search and appearance persistence are implemented. Five themes, automatic settings, sidebar editing, unified panels, and visibility-aware animations are covered in [Appearance and panels](Board-Appearance-and-Panels). Latest local release commit: 1.5.2; newer UI changes remain uncommitted.
 
 Keep unfinished controls visible and tracked. Permissions, widget expansion, and insights follow later in the [release roadmap](Release-Roadmap). These are planned features, not shipped functionality.

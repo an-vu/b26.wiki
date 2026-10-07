@@ -35,18 +35,18 @@ Admins can remap the four system routes in settings, and board slugs can change.
 1. Sign in and open an owned board at `/<username>/<slug>`.
 2. Choose Edit. The app loads a fresh board/widget snapshot.
 3. Edit the displayed title/description, add or remove widgets, choose tile sizes, and use Up/Down to reorder.
-4. Choose Done to save board details and widgets together. Choose Cancel to discard local widget edits.
-5. To change the internal board name or URL, use the board-identity menu and its separate Save/Cancel controls.
+4. Choose Save in the sidebar to save profile details and widgets together. Choose Cancel to discard local widget edits.
+5. To change the internal board name or URL, use Board Settings; fields save on blur or Enter, and appearance selections save immediately.
 
-The **board name** labels the board in menus. The **title** and **description** appear on the page. The **slug** is the changeable URL segment; the internal database ID stays stable.
+The **board name** labels the board in menus. The owner’s **display name** and the board’s **description** appear in the sidebar. The **slug** is the changeable URL segment; the internal database ID stays stable.
 
 If another tab changed the board, saving returns a conflict and keeps your local drafts. Copy any work you want to retain, then cancel and reopen the editor to load the latest version. Navigation and browser reload warn before discarding unsaved edits.
 
 ## Main board and deletion
 
-Use the account menu's **Set Main Board**, or the main-board selector in settings, to choose the board shown at `/<username>`.
+Use the board switcher in Board Settings to choose the board shown at `/<username>`.
 
-Delete from an account row or the board menu, then confirm. Owner/admin access is required.
+Delete with the red trash button in Board Settings, then confirm. Owner/admin access is required.
 
 - The owner's only board cannot be deleted.
 - Choose another main board before deleting the current main board.
@@ -54,4 +54,4 @@ Delete from an account row or the board menu, then confirm. Owner/admin access i
 - Failure shows an error and keeps drafts.
 - Deleting the current board opens the main board (home fallback); deleting another board keeps the current page.
 
-The appearance controls are still incomplete. Saving board identity does not persist theme, background, pattern, or radius. See [Feature status](Features) for what currently works.
+Appearance is saved automatically. See [Appearance and panels](Board-Appearance-and-Panels) for themes, patterns, profile editing, and panel behavior.

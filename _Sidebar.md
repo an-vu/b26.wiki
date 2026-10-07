@@ -10,6 +10,7 @@
 ### Use the app
 
 - [Pages and editing](Pages-and-Editing)
+- [Appearance and panels](Board-Appearance-and-Panels)
 - [Feature status](Features)
 - [Release roadmap](Release-Roadmap)
 - [Phone / LAN access](How-to-Access-From-Another-Device-%28Same-Network%29)
@@ -28,3 +29,4 @@
 - [Database and backups](Dev-Data-Safety)
 - [Testing](Testing)
 - [Deployment](Deployment)
+- [Development and operations reference](Development-Reference)
