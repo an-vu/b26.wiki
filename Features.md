@@ -37,6 +37,6 @@ Use this page to distinguish an application problem from an unfinished feature. 
 
 ## Current local UI
 
-Username search and appearance persistence are implemented. Five themes, automatic settings, sidebar editing, unified panels, and visibility-aware animations are covered in [Appearance and panels](Board-Appearance-and-Panels). Latest local release commit: 1.5.2; newer UI changes remain uncommitted.
+Username search and appearance persistence are implemented. Five themes, automatic settings, sidebar editing, unified panels, and visibility-aware animations are covered in [Appearance and panels](Board-Appearance-and-Panels). Latest local release commit: 1.5.3 (`93a2e2b`); these UI changes are committed.
 
 Keep unfinished controls visible and tracked. Permissions, widget expansion, and insights follow later in the [release roadmap](Release-Roadmap). These are planned features, not shipped functionality.

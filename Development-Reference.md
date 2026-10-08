@@ -6,9 +6,9 @@ Personal dashboard app where users create customizable pages and manage widgets.
 
 ## Current milestone
 
-As of October 7, 2026, the latest local release commit is **1.5.2** (`6d712dd`), following 1.5.0 (`7f4d5c1`) and 1.5.1 (`e8c4105`). Profile/sidebar editing, automatic board settings, panel redesigns, and performance refinements are newer **uncommitted local work**. The About panel displays **Version 26.1**; this display label is not a Git tag or deployment identifier.
+As of October 8, 2026, the latest local release commit is **1.5.3** (`93a2e2b`), following 1.5.2 (`6d712dd`). Profile/sidebar editing, automatic board settings, panel redesigns, and performance refinements are **committed in 1.5.3**. The About panel displays **Version 26.1**; this display label is not a Git tag or deployment identifier.
 
-Hosted deployments were not rechecked during this documentation update. The October 6 audit below is historical evidence, not current hosting status. Permission matrices, full insights, and social counts remain unfinished.
+Hosting checked October 8, 2026: Vercel production is Ready on 1.5.3; Render’s retry of 1.5.3 is live; Neon production has successful V30/V31 migrations. See deployment notes for evidence. The October 6 audit below remains historical evidence. Permission matrices, full insights, and social counts remain unfinished.
 
 ## Tech Stack
 
@@ -76,7 +76,7 @@ Berry preserves the stored `default` family; Aero uses `frutiger-aero`; Omakase 
 
 Aero uses blue-green glass and aurora artwork. Aqua draws on Mountain Lion/Mavericks and older iOS materials. Omakase combines dark surfaces, pink sakura glass, and warm amber accents. Kiwi draws on translucent gaming hardware and luminous green glass.
 
-V23 adds appearance defaults; V24 adds theme family independently of light/dark mode; V25 adds Aqua; V26 adds Rainfall; V27 adds intensity; V28 adds Omakase; V29 adds Kiwi. New local migrations V30 and V31 add the profile website field and widget spacing. Preserve applied migration checksums and deploy the backend before the frontend. No hosted rollout is implied by these local changes.
+V23 adds appearance defaults; V24 adds theme family independently of light/dark mode; V25 adds Aqua; V26 adds Rainfall; V27 adds intensity; V28 adds Omakase; V29 adds Kiwi. Migrations V30 and V31, committed in 1.5.3, add the profile website field and widget spacing. Preserve applied migration checksums and deploy the backend before the frontend. No hosted rollout is implied by these local changes.
 
 See [Appearance and panels](Board-Appearance-and-Panels) for the current interface.
 
@@ -87,7 +87,7 @@ See [Appearance and panels](Board-Appearance-and-Panels) for the current interfa
 - Frontend: `https://blueberry2026.vercel.app` (the old `b26-frontend.vercel.app` redirects here).
 - Vercel root: `frontend`; build: `npm run build`; output: `dist/b26`.
 - Render build context: `backend`; Dockerfile: `backend/Dockerfile`; health path: `/actuator/health`.
-- Deploy the backend before the frontend. Review every pending migration, including local V30–V31; do not change older applied migrations.
+- Deploy the backend before the frontend. Review every pending migration, including committed V30–V31; do not change older applied migrations.
 
 Required Render settings (keep connection credentials in the provider dashboard):
 

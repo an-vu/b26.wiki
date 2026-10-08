@@ -1,6 +1,6 @@
 # Release roadmap
 
-**Latest local release commit: 1.5.2 (`6d712dd`).** Newer local UI work remains uncommitted. About displays Version 26.1; hosted deployment/release status was not rechecked.
+**Latest local release commit: 1.5.3 (`93a2e2b`).** Profile, panel, and animation refinements are committed. About displays Version 26.1; Hosting checked October 8, 2026: Vercel production is Ready on 1.5.3; Render’s retry of 1.5.3 is live; Neon production has successful V30/V31 migrations. See deployment notes for evidence. GitHub Release publication was not checked.
 
 | Version | Scope | Status |
 | --- | --- | --- |
@@ -15,6 +15,7 @@
 | 1.5.0 | Advanced controls and release checks | Committed as `7f4d5c1` |
 | 1.5.1 | Aero/Aqua themes, shared controls, Docker live reload | Committed as `e8c4105` |
 | 1.5.2 | Five themes and animated backgrounds | Committed as `6d712dd` |
+| 1.5.3 | Profiles, settings autosave, panels, and animation performance | Committed as `93a2e2b` |
 | 1.6.0 | Admin permissions enforcement | Later |
 | 1.7.0 | Widget library expansion I | Later |
 | 1.8.0 | Widget library expansion II | Later |
@@ -35,6 +36,6 @@ README, wiki, and Obsidian tracking now reflect the URL implementation and one-c
 
 ## Current work and rollout
 
-The 1.5.0–1.5.2 code is committed locally. Before the next hosted rollout, verify current provider state, pending migrations, production settings, backups, and the authenticated user journey. See [Development reference](Development-Reference).
+The 1.5.0–1.5.3 code is committed locally. Before the next hosted rollout, verify current provider state, pending migrations, production settings, backups, and the authenticated user journey. See [Development reference](Development-Reference).
 
-Current local work: sidebar profile editing, settings autosave, board switching, Search/Account/About redesigns, Meteor and scroll refinements, shared panel materials, and hidden-tab animation suspension. Details: [Appearance and panels](Board-Appearance-and-Panels).
+Committed in 1.5.3: sidebar profile editing, settings autosave, board switching, Search/Account/About redesigns, Meteor and scroll refinements, shared panel materials, and hidden-tab animation suspension. Details: [Appearance and panels](Board-Appearance-and-Panels).

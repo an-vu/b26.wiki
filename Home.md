@@ -19,7 +19,7 @@ BlueBerry 26 (B26) is a board builder: users create pages, arrange widgets, and 
 - The local password-bypass switch is `APP_AUTH_REQUIRE_PASSWORD=false`; it requires a backend restart/recreation. See the dev-login page before using it.
 - `/settings`, `/insights`, `/signin`, `/`, and `/<username>` are read-only board views. Open `/<username>/<board-slug>` to edit as an owner or admin. Legacy `/b/<slug>` links still work.
 - No env-file copy is needed for `./setup.sh`. The separate host-development workflow still uses `backend/.env.dev`.
-- **Latest local release commit: 1.5.2.** Newer local UI work is documented in [Appearance and panels](Board-Appearance-and-Panels); hosted status is unverified.
+- **Latest local release commit: 1.5.3 (`93a2e2b`).** Profile, panel, and animation refinements are documented in [Appearance and panels](Board-Appearance-and-Panels); hosted status is unverified.
 
 ## Understand or maintain the project
 

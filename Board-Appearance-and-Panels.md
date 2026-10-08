@@ -1,8 +1,8 @@
 # Board appearance and panels
 
-As of October 7, 2026, the latest local release commit is **1.5.2** (`6d712dd`), following 1.5.0 (`7f4d5c1`) and 1.5.1 (`e8c4105`). Profile/sidebar editing, automatic board settings, panel redesigns, and performance refinements are newer **uncommitted local work**. The About panel displays **Version 26.1**; this display label is not a Git tag or deployment identifier.
+As of October 8, 2026, the latest local release commit is **1.5.3** (`93a2e2b`), following 1.5.2 (`6d712dd`). Profile/sidebar editing, automatic board settings, panel redesigns, and performance refinements are **committed in 1.5.3**. The About panel displays **Version 26.1**; this display label is not a Git tag or deployment identifier.
 
-Hosted deployments were not rechecked during this documentation update. The October 6 audit below is historical evidence, not current hosting status. Permission matrices, full insights, and social counts remain unfinished.
+Hosting checked October 8, 2026: Vercel production is Ready on 1.5.3; Render’s retry of 1.5.3 is live; Neon production has successful V30/V31 migrations. See deployment notes for evidence. The October 6 audit below remains historical evidence. Permission matrices, full insights, and social counts remain unfinished.
 
 ## Board settings
 

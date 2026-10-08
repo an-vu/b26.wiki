@@ -1,8 +1,14 @@
 # Deployment notes
 
-The repository contains configuration for an Angular frontend on Vercel and a Docker backend on Render, connected to PostgreSQL. The original wiki recorded Neon as the database provider.
+The repository contains configuration for an Angular frontend on Vercel and a Docker backend on Render, connected to PostgreSQL. Neon is the confirmed database provider.
 
-**These are repository configuration notes, not a live infrastructure audit.** Provider dashboards, environment variables, auto-deploy settings, and current public domains were not verified during this wiki refresh.
+## Hosting check — October 8, 2026
+
+- **Vercel:** production deployment [A6GPk16UXHSx8MYv1SVbtRndBeBp](https://vercel.com/ans-projects-d68d4b8b/b26-frontend/A6GPk16UXHSx8MYv1SVbtRndBeBp) is **Ready**, sourced from `93a2e2b` (1.5.3), and assigned to `https://blueberry2026.vercel.app`. GitHub’s Vercel commit status also reports success. Dashboard evidence was used because the connector returned a scope-access error.
+- **Render:** [b26-backend](https://dashboard.render.com/web/srv-d66gsbh5pdvs73d5kpp0) deployment `dep-db3658h5efls73c27icg` for `93a2e2b` is **update_failed**. The Docker build completed; startup applied V30/V31 and initialized JPA, then stopped producing startup logs. Render reported “Port scan timeout reached, no open ports detected” at October 7 15:33 UTC, then timed out at 15:36 UTC. This establishes the failure stage, not the underlying cause. The last successful deploy is `dep-db31q60473hc7386repg`, commit `6d712dd` (1.5.2), marked **live**. The public `/actuator/health` endpoint returned `UP` during this check; health alone does not establish running feature compatibility.
+- **Neon:** [b26-db production](https://console.neon.tech/app/projects/odd-moon-16008051/branches/br-curly-unit-akypucwr), project `odd-moon-16008051`, default branch `br-curly-unit-akypucwr`, is **ready**. A read-only SQL query confirmed V30 `board profile website` and V31 `widget spacing` both have `success = true`, installed October 7 around 15:19 UTC.
+
+**Retry result:** deployment `dep-db3l84bncjis73asd5pg` of the unchanged 1.5.3 commit became **live** October 8 at 03:30 CDT (08:30 UTC). Tomcat bound port 8080 and startup completed in 116.894 seconds. Health returned HTTP 200 / UP, and the production `/anvu/default` board loaded in Safari. No backend code or configuration change was needed; the original timeout’s root cause remains unproven. Frontend and backend now both deploy 1.5.3, with database V31. Authenticated production saves still await a signed-in test session. Local Aqua and Contact refinements remain uncommitted and undeployed; production build and 87 frontend tests pass. Aqua controls and About were visually checked at desktop and 390 × 844 phone dimensions in Safari, including light/dark settings. No 1.5.4 rollout was performed.
 
 ## Frontend: Vercel
 
@@ -12,7 +18,7 @@ The repository contains configuration for an Angular frontend on Vercel and a Do
 - `frontend/vercel.json` rewrites `/api/*` and `/actuator/*` to `https://b26-backend.onrender.com` and other paths to `index.html`.
 - Confirm the backend rewrite destination matches the service you actually deploy.
 
-The previous wiki listed `https://b26-frontend.vercel.app` as the frontend URL. Verify the current domain in Vercel before using it for CORS, sharing, or smoke tests.
+The current production domain is `https://blueberry2026.vercel.app`, confirmed in the October 8 dashboard check.
 
 ## Backend: Render or another Docker host
 
